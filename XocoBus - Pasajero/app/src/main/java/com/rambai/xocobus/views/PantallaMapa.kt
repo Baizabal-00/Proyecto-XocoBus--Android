@@ -52,7 +52,9 @@ import com.rambai.xocobus.cordinates.tapachulaMetapa
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalAccessibilityManager
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.google.maps.android.PolyUtil
 import com.rambai.xocobus.R
+import com.rambai.xocobus.cordinates.tapachulaPuertoMadero
 import com.rambai.xocobus.entities.PosicionConductorDTO
 import com.rambai.xocobus.viewmodels.UserViewModel
 
@@ -63,6 +65,8 @@ fun MapaKezaExpress(ruta: String = "No seleccionada",
                     correoPasajero: String = "Dummy",
                     viewModel: EnviarPosicionViewModel = androidx.lifecycle.viewmodel.compose.viewModel(),
                     navigateToSettings: ()-> Unit) {
+
+
 
     val context = LocalContext.current
     val locationHandler = remember { LocationHandler(context) }
@@ -109,11 +113,24 @@ fun MapaKezaExpress(ruta: String = "No seleccionada",
 
                 MarkersGenerator(listaCoordenadas = listaCoordenadas)
 
-                Polyline(
-                    points = tapachulaMetapa,
-                    color = Color.Blue,
-                    width = 12f
-                )
+                if(user.ruta == "No seleccionada"){
+
+                }else if (user.ruta == "Tapachula - Ciudad Hidalgo"){
+                    Polyline(
+                        points = tapachulaMetapa,
+                        color = Color.Green,
+                        width = 12f
+                    )
+                }else if(user.ruta == "Tapachula - Huixtla"){
+
+                }else if(user.ruta == "Tapachula - Puerto Madero"){
+                    Polyline(
+                        points = tapachulaPuertoMadero,
+                        color = Color.Green,
+                        width = 12f
+                    )
+                }
+
             }
             Column(Modifier
                 .fillMaxSize()
@@ -159,7 +176,7 @@ fun MapaKezaExpress(ruta: String = "No seleccionada",
                                     .height(80.dp)
                                     .width(190.dp),
                                     color = Color.White) {
-                                    Text("Hola $nombrePasajero, bienvenido :)", Modifier.padding(top = 30.dp))}
+                                    Text("Hola ${user.correo}, bienvenido :)", Modifier.padding(top = 30.dp))}
                                 Text("Ruta: ${user.ruta}", fontSize = 10.sp)
                             } }
                     }
@@ -174,16 +191,25 @@ fun MapaKezaExpress(ruta: String = "No seleccionada",
                         if(user.ruta != "No seleccionada"){
                             if (hasFine || hasCoarse) {
                                 locationHandler.obtenerUbicacionActual { coordenadas ->
+                                    val miUbicacion = LatLng(coordenadas.latitud, coordenadas.longitud)
 
-                                    viewModel.EnviarMiPosicion(
-                                        idPasajero = user.id.toInt(),
-                                        direccion = user.ruta,
-                                        latitud = coordenadas.latitud,
-                                        longitud = coordenadas.longitud
-                                    )
-                                    viewModel.cargarCoordenadas()
+                                    var puedeEnviar = true
+                                    if (user.ruta == "Tapachula - Ciudad Hidalgo") {
+                                        puedeEnviar = PolyUtil.isLocationOnPath(miUbicacion, tapachulaMetapa, true, 50.0)
+                                    }
 
-                                    Toast.makeText(context, "Posición enviada y actualizando mapa...", Toast.LENGTH_SHORT).show()
+                                    if (puedeEnviar) {
+                                        viewModel.EnviarMiPosicion(
+                                            idPasajero = user.id.toInt(),
+                                            direccion = user.ruta,
+                                            latitud = coordenadas.latitud,
+                                            longitud = coordenadas.longitud
+                                        )
+                                        viewModel.cargarCoordenadas()
+                                        Toast.makeText(context, "Posición enviada y actualizando mapa...", Toast.LENGTH_SHORT).show()
+                                    } else {
+                                        Toast.makeText(context, "Estás muy lejos de la ruta seleccionada para compartir posición", Toast.LENGTH_LONG).show()
+                                    }
                                 }
                             } else {
                                 permissionLauncher.launch(
@@ -193,7 +219,7 @@ fun MapaKezaExpress(ruta: String = "No seleccionada",
                                     )
                                 )
                             }
-                        }else{
+                        } else {
                             Toast.makeText(context, "Seleccione una ruta en las configuraciones", Toast.LENGTH_SHORT).show()
                         }
                     },

@@ -7,13 +7,11 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun PantallaRegistro(viewModel: RegistroViewModel = androidx.lifecycle.viewmodel.compose.viewModel()) {
 
-    // Variables para guardar lo que el usuario escribe
     var nombre by remember { mutableStateOf("") }
     var apellidos by remember { mutableStateOf("") }
     var correo by remember { mutableStateOf("") }
     var contrasena by remember { mutableStateOf("") }
 
-    // Observamos los mensajes del ViewModel
     val mensaje by viewModel.mensaje.collectAsState()
 
     Column(modifier = Modifier.padding(16.dp)) {

@@ -40,8 +40,6 @@ fun PantallaConfiguracion(
     navigateToMapa: (Int, String, String, String) -> Unit
     ){
 
-    val opciones = listOf("Tapachula - Ciudad Hidalgo")
-
     Scaffold() {paddingValues ->
         Column(Modifier.padding(paddingValues),
             verticalArrangement = Arrangement.Center,
@@ -84,7 +82,7 @@ fun PantallaConfiguracion(
 @Preview(showBackground = true)
 @Composable
 fun DropDown(): String {
-    val list = listOf("Tapachula - Ciudad Hidalgo", "Tapachula - Huixtla")
+    val list = listOf("Tapachula - Ciudad Hidalgo", "Tapachula - Huixtla", "Tapachula - Puerto Madero")
     var selected by remember { mutableStateOf("Seleccion la ruta") }
     var isExpanded by remember { mutableStateOf(false) }
 

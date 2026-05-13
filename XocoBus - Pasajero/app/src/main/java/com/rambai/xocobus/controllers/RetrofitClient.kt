@@ -8,7 +8,7 @@ import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
 object RetrofitClient {
-    private const val BASE_URL = "http://10.34.218.236:8080/"
+    private const val BASE_URL = "http://10.34.217.13:8080/"
 
     val apiServiceConductor: ConductorApiService by lazy {
         Retrofit.Builder()

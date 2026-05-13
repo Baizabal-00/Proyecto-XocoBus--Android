@@ -22,5 +22,11 @@ val paradaFinalTapachula = LatLng(14.909620, -92.262608)
 val paradaFinalTapachula2 = LatLng(14.910223, -92.262186)
 val tapachulaPaulino = LatLng(14.910032, -92.261685)
 
+val puertoMadero = LatLng(14.72159, -92.42004)
+val ceramat = LatLng(14.860670, -92.2955161)
+val parque = LatLng(14.910715, -92.263119)
+
 
 val tapachulaMetapa = listOf(metapa, metapaHule, elDiez, manguito, curva1, curva2, curva3, curva4, rotonda, batallon, kinder, cuchilla, quintaOriente, paradaFinalTapachula, paradaFinalTapachula2, tapachulaPaulino)
+val tapachulaHuixtla = listOf(tapachulaPaulino)
+val tapachulaPuertoMadero = listOf(tapachulaPaulino, parque, ceramat, puertoMadero)

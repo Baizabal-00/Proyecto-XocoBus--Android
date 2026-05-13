@@ -53,6 +53,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalAccessibilityManager
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.rambai.xocobus.R
+import com.rambai.xocobus.cordinates.tapachulaPuertoMadero
 import com.rambai.xocobus.entities.PosicionConductorRequest
 import com.rambai.xocobus.entities.PosicionPasajeroRequest
 import com.rambai.xocobus.viewmodels.UserViewModel
@@ -109,11 +110,23 @@ fun MapaKezaExpress(ruta: String = "No seleccionada",
             ) {
                 MarkersGenerator(listaCoordenadas = listaCoordenadas)
 
-                Polyline(
-                    points = tapachulaMetapa,
-                    color = Color.Blue,
-                    width = 12f
-                )
+                if(user.ruta == "No seleccionada"){
+
+                }else if (user.ruta == "Tapachula - Ciudad Hidalgo"){
+                    Polyline(
+                        points = tapachulaMetapa,
+                        color = Color.Green,
+                        width = 12f
+                    )
+                }else if(user.ruta == "Tapachula - Huixtla"){
+
+                }else if(user.ruta == "Tapachula - Puerto Madero"){
+                    Polyline(
+                        points = tapachulaPuertoMadero,
+                        color = Color.Green,
+                        width = 12f
+                    )
+                }
             }
             Column(Modifier
                 .fillMaxSize()
